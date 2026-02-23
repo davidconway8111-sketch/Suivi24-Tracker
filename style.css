@@ -1,0 +1,116 @@
+/* Base reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f7f7f7;
+    color: #222;
+    text-align: center;
+    padding: 1rem;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Dark theme */
+body.dark {
+    background: #1f1f1f;
+    color: #f3f3f3;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Header */
+.header {
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+#themeToggle {
+    margin-top: 0.5rem;
+    cursor: pointer;
+    background: none;
+    border: 1px solid #007bff;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+}
+
+/* Search */
+.search-section {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+}
+
+.search-section input {
+    padding: 0.7rem;
+    width: 300px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-section input:focus {
+    border-color: #007bff;
+}
+
+.search-section button {
+    padding: 0.7rem 1.1rem;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Timeline */
+.status-section {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.timeline {
+    list-style: none;
+    padding-left: 0;
+}
+
+.timeline li {
+    position: relative;
+    padding: 1rem 0;
+    border-left: 3px solid #007bff;
+    margin-left: 20px;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.4s ease-out;
+}
+
+.timeline li.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.timeline li::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 0.6rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #007bff;
+}
+
+body.dark .timeline li::before {
+    background: #66ccff;
+}
